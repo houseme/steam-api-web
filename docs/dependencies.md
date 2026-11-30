@@ -23,10 +23,10 @@ All direct dependency versions and shared options are defined once in the root `
 | serde_json | 1.0.154 | JSON and precise integers |
 | tokio | 1.54.1 | Async execution, concurrency, pacing, and timeouts |
 | thiserror | 2.0.21 | Matchable error variants |
-| url | 2.5.8 | URL and base URL validation |
+| url | 2.5.9 | URL and base URL validation |
 | httpdate | 1.0.3 | Retry-After dates |
 | itoa | 1.0.19 | Stack-based integer formatting for form fields |
-| zeroize | 1.9.1 | Clearing owned credential strings |
+| zeroize | 1.9.2 | Clearing owned credential strings |
 | wiremock (tests) | 0.6.5 | HTTP contract and failure tests |
 | scraper (xtask only) | 0.29.0 | Maintenance HTML5 contract auditing; default features disabled |
 
@@ -34,7 +34,7 @@ The highest Rustls version is **0.24.0-dev.3**, while reqwest 0.13.5 uses Rustls
 
 The normal dependency graph uses AWS-LC without ring or native-tls. The provider is explicitly configured per client rather than inherited globally. macOS Security.framework is used for certificate verification, not as a native-tls transport backend.
 
-Cargo.lock was refreshed with online cargo update to the newest versions compatible with existing constraints and the compiler. Cargo does not automatically cross incompatible major versions or opt into unrequested transitive prereleases; forcing every transitive dependency to a globally highest version would break upstream contracts. The 2026-11-22 refresh advanced direct requirements to url 2.5.9 and zeroize 1.9.2 and updated 16 locked packages within existing requirements; a second pass the same day locked hashbrown 0.17.2, with cssparser-macros resolving syn 3.0.10 within its requirement, and `cargo upgrade --incompatible` confirmed in both passes that no incompatible newer stable releases exist. rustls published the 0.24.0-dev.3 preview between audits, so the documented exception now covers every 0.24.0-dev preview. Full-audit responses truncated mid-body from the review network, so the changed url and zeroize entries were re-verified individually against the crates.io API, which also reports no newer prerelease for either crate. ICU 2.4 still requires Rust 1.88. Local checks used stable 1.100.0.
+The 2026-11-30 refresh ran `cargo update --verbose && cargo upgrade --verbose && cargo upgrade --verbose --incompatible`. Cargo.lock advanced cc to 1.12.0, find-msvc-tools to 0.1.16, h2 to 0.4.21, hyper to 1.13.0 and ipnet to 2.12.3. Both upgrade passes reported all 14 direct requirements current. Compatibility checks used stable 1.100.1 and covered workspace tests, arbitrary-precision JSON, all-target builds, strict Clippy, rustdoc, the TLS graph and the package allowlist. ICU 2.4 declares Rust 1.88 as its minimum.
 
 ```sh
 cargo xtask check-dependencies

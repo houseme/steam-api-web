@@ -23,10 +23,10 @@ See LICENSE or https://www.apache.org/licenses/LICENSE-2.0 for details.
 | serde_json | 1.0.154 | JSON 及精确整数 |
 | tokio | 1.54.1 | async、并发、节流与超时 |
 | thiserror | 2.0.21 | 可匹配错误类型 |
-| url | 2.5.8 | URL 与 base URL 校验 |
+| url | 2.5.9 | URL 与 base URL 校验 |
 | httpdate | 1.0.3 | Retry-After 日期 |
 | itoa | 1.0.19 | 表单整数的栈缓冲区格式化 |
-| zeroize | 1.9.1 | 自有凭据清零 |
+| zeroize | 1.9.2 | 自有凭据清零 |
 | wiremock（测试） | 0.6.5 | HTTP 协议与故障测试 |
 | scraper（仅 xtask） | 0.29.0 | 维护工具 HTML5 契约审计，关闭默认 feature |
 
@@ -34,7 +34,7 @@ Rustls 的最高版本为 **0.24.0-dev.3**，但 reqwest 0.13.5 使用 Rustls 0.
 
 正常依赖图使用 AWS-LC，不含 ring 或 native-tls；按客户端显式绑定 AWS-LC，不依赖全局 provider。macOS 的 platform verifier 使用 Security.framework 进行证书验证，它不是 native-tls 传输后端。
 
-Cargo.lock 已在线 cargo update，传递依赖取当前约束及工具链允许的最新兼容版本。Cargo 不会自动越过类型不兼容的大版本，也不自动选择未显式要求的传递预发布包；强行替换所有传递依赖会破坏上游约束。2026-11-22 刷新将直接依赖要求升至 url 2.5.9 和 zeroize 1.9.2，并在现有约束内更新 16 个锁文件包；同日第二轮锁定 hashbrown 0.17.2，cssparser-macros 在自身约束内改解析 syn 3.0.10，`cargo upgrade --incompatible` 在两轮中均确认不存在可跨大版本的更新稳定版。rustls 在两次审计之间发布了 0.24.0-dev.3 预览版，文档化例外随之覆盖全部 0.24.0-dev 预览版。完整审计响应在核查网络下被截断，故变更的 url 与 zeroize 记录已逐项对照 crates.io API 复核，两者均无更新的预发布版本。ICU 2.4 仍要求 Rust 1.88。本次验证使用 stable 1.100.0。
+2026-11-30 执行了 `cargo update --verbose && cargo upgrade --verbose && cargo upgrade --verbose --incompatible`。Cargo.lock 将 cc 升至 1.12.0、find-msvc-tools 升至 0.1.16、h2 升至 0.4.21、hyper 升至 1.13.0、ipnet 升至 2.12.3。两次 upgrade 均报告全部 14 个直接依赖要求已处于最新版本。兼容性验证使用 stable 1.100.1，覆盖 workspace 测试、任意精度 JSON、全目标构建、严格 Clippy、rustdoc、TLS 依赖图及打包白名单。ICU 2.4 声明的最低 Rust 版本为 1.88。
 
 ```sh
 cargo xtask check-dependencies

@@ -200,7 +200,7 @@ lifetimes, result checks and cancellation. See the
 ## Rust toolchain compatibility
 
 Use the latest stable Rust toolchain and edition 2024. Local validation used
-stable **1.99.1**. The current locked ICU dependencies declare Rust 1.88 as
+stable **1.100.1**. The current locked ICU dependencies declare Rust 1.88 as
 their minimum; the project does not promise an independently tested minimum
 compiler version. CI tracks stable on Linux, macOS and Windows.
 

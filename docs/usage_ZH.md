@@ -137,7 +137,7 @@ SDK 的 `AuthTicket` 是取消句柄而非票据字节。P2P/服务器 `GetAuthS
 
 ## Rust 工具链兼容性
 
-使用最新 stable Rust 和 edition 2024。本次本地验证使用 stable **1.99.1**。当前锁定的 ICU 依赖声明最低 Rust 1.88，但项目不承诺经过独立验证的最小编译器版本。CI 跟踪 Linux/macOS/Windows 的 stable 工具链。
+使用最新 stable Rust 和 edition 2024。本次本地验证使用 stable **1.100.1**。当前锁定的 ICU 依赖声明最低 Rust 1.88，但项目不承诺经过独立验证的最小编译器版本。CI 跟踪 Linux/macOS/Windows 的 stable 工具链。
 
 ## 仓库与打包
 
