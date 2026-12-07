@@ -34,7 +34,7 @@ fn audit(client: &reqwest::blocking::Client, name: &str, requirements: &[String]
     // Reqwest downcasts a concrete Rustls configuration; any 0.24.0-dev preview cannot substitute for its Rustls dependency.
     let exception = name == "rustls"
         && latest_number.starts_with("0.24.0-dev.")
-        && selected.iter().all(|version| *version == "0.23.46");
+        && selected.iter().all(|version| *version == "0.23.48");
     let status = if exception {
         "compatible_exception"
     } else if selected.iter().all(|version| *version == latest_number) {
