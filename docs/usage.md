@@ -215,10 +215,10 @@ maintenance files; library consumers do not need these tools. Repository
 documentation links point to GitHub so they remain usable after packaging
 exclusions.
 
-Dependencies were checked against the latest non-yanked crates.io versions on
-**2026-12-08**, including prereleases, with Cargo.lock retained. Rustls uses
-**0.23.48**, the latest version compatible with reqwest; the newer
-**0.24.0-dev.3** preview has incompatible types and is the documented
+Dependencies were refreshed on **2026-12-19**, with Cargo.lock retained.
+Changed requirements and prereleases were verified using Cargo's sparse
+registry index. Rustls uses **0.23.49**, the latest version compatible with
+reqwest; the newer **0.24.0-dev.4** preview has incompatible types and is the documented
 exception. Other direct dependencies use the highest semantic version found.
 An explicit per-client AWS-LC provider prevents a host application's Rustls
 global provider from overriding this choice. See the

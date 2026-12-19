@@ -9,32 +9,32 @@ See LICENSE or https://www.apache.org/licenses/LICENSE-2.0 for details.
 
 English | [简体中文](dependencies_ZH.md)
 
-Checked on 2026-12-08 using each crate's crates.io API, excluding yanked versions and sorting semantic versions including rc, beta, alpha, and dev previews. The shared, language-neutral [dependency-versions.json](dependency-versions.json) records the evidence.
+The full crates.io API audit was last completed on 2026-12-08. On 2026-12-19, the changed aws-lc-rs, httpdate, rustls, serde and tokio entries were rechecked using Cargo's freshly updated sparse registry index, excluding yanked versions and including prereleases. The shared, language-neutral [dependency-versions.json](dependency-versions.json) records the evidence and per-entry sources.
 
 All direct dependency versions and shared options are defined once in the root `Cargo.toml` under `[workspace.dependencies]`. The library and `xtask` inherit them through `workspace = true`; member-specific features, such as `xtask`'s blocking HTTP client and Tokio's test runtime, are enabled only where needed. Cargo resolves inherited settings into the published manifest so the crate builds independently of the repository workspace.
 
 | Direct dependency | Selected version | Purpose |
 | --- | --- | --- |
-| aws-lc-rs | 1.19.0 | Crypto backend and randomized jitter |
+| aws-lc-rs | 1.20.0 | Crypto backend and randomized jitter |
 | reqwest | 0.13.5 | HTTP/1.1, pooling, and timeouts |
-| rustls | 0.23.48 | Explicit per-client AWS-LC provider |
+| rustls | 0.23.49 | Explicit per-client AWS-LC provider |
 | rustls-platform-verifier | 0.7.1 | Platform certificate verification |
-| serde | 1.0.229 | Typed response decoding |
+| serde | 1.0.230 | Typed response decoding |
 | serde_json | 1.0.157 | JSON and precise integers |
-| tokio | 1.54.1 | Async execution, concurrency, pacing, and timeouts |
+| tokio | 1.54.2 | Async execution, concurrency, pacing, and timeouts |
 | thiserror | 2.0.21 | Matchable error variants |
 | url | 2.5.9 | URL and base URL validation |
-| httpdate | 1.0.3 | Retry-After dates |
+| httpdate | 1.0.4 | Retry-After dates |
 | itoa | 1.0.19 | Stack-based integer formatting for form fields |
 | zeroize | 1.9.2 | Clearing owned credential strings |
 | wiremock (tests) | 0.6.5 | HTTP contract and failure tests |
 | scraper (xtask only) | 0.29.0 | Maintenance HTML5 contract auditing; default features disabled |
 
-The highest Rustls version is **0.24.0-dev.3**, while reqwest 0.13.5 uses Rustls 0.23 and identifies ClientConfig by its concrete type in `tls_backend_preconfigured`. Compiling both versions does not make them interoperable: client construction would fail. The latest 0.23 release, **0.23.48**, is therefore the compatibility exception to selecting the highest version. Upgrade it when reqwest supports the new line. Other direct dependencies use the highest observed semantic version, with no newer rc/beta.
+The highest Rustls version is **0.24.0-dev.4**, while reqwest 0.13.5 uses Rustls 0.23 and identifies ClientConfig by its concrete type in `tls_backend_preconfigured`. Compiling both versions does not make them interoperable: client construction would fail. The latest 0.23 release, **0.23.49**, is therefore the compatibility exception to selecting the highest version. Upgrade it when reqwest supports the new line. Other direct dependencies use the highest observed semantic version, with no newer rc/beta.
 
 The normal dependency graph uses AWS-LC without ring or native-tls. The provider is explicitly configured per client rather than inherited globally. macOS Security.framework is used for certificate verification, not as a native-tls transport backend.
 
-The 2026-12-08 refresh ran `cargo update --verbose && cargo upgrade --verbose && cargo upgrade --verbose --incompatible`. Direct requirements advanced to rustls 0.23.48 and serde_json 1.0.157, and Cargo.lock updated 12 packages. The incompatible pass reported all 14 direct requirements current. The audit's Rustls compatibility exception now matches 0.23.48. Compatibility checks used stable 1.100.1 and covered workspace tests, arbitrary-precision JSON, all-target builds, strict Clippy, rustdoc, the TLS graph and the package allowlist. ICU 2.4 declares Rust 1.88 as its minimum.
+The 2026-12-19 refresh ran `cargo update --verbose && cargo upgrade --verbose && cargo upgrade --verbose --incompatible`. Direct requirements advanced to aws-lc-rs 1.20.0, httpdate 1.0.4, rustls 0.23.49, serde 1.0.230 and tokio 1.54.2. Cargo.lock updated 27 packages, added two and removed five. The incompatible pass reported all 14 direct requirements current. The audit's Rustls compatibility exception now matches 0.23.49. Compatibility checks used stable 1.100.1 and covered workspace tests, arbitrary-precision JSON, all-target builds, strict Clippy, rustdoc, the TLS graph and the package allowlist. ICU 2.4 declares Rust 1.88 as its minimum.
 
 ```sh
 cargo xtask check-dependencies
@@ -51,4 +51,4 @@ Workflow actions follow the reference project's structure while using the curren
 
 `xtask` is a separate publish=false workspace member. Its blocking HTTP and audit dependencies do not enter the published library dependency graph. Repository source and workflows no longer require Python.
 
-All 14 direct dependencies were rechecked including prereleases. Runtime dependencies are unchanged; scraper does not enter the published library graph or archive.
+Cargo verified the latest stable requirements for all 14 direct dependencies. The five changed snapshot entries were rechecked including prereleases. Runtime dependencies are unchanged; scraper does not enter the published library graph or archive.
