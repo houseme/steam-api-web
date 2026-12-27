@@ -368,9 +368,17 @@ pub(crate) fn check() -> Result<()> {
         ],
     )?;
     let names: BTreeSet<_> = names.split('\0').filter(|name| !name.is_empty()).collect();
-    for name in names {
+    for &name in &names {
         let path = root().join(name);
         if !path.is_file() {
+            continue;
+        }
+        // Binary artwork carries its legal header in a checked text sidecar.
+        if name.starts_with("docs/asset/") && name.ends_with(".webp") {
+            let license = format!("{name}.license");
+            if !names.contains(license.as_str()) || !root().join(&license).is_file() {
+                errors.push(format!("{name}: missing .license sidecar"));
+            }
             continue;
         }
         if path.extension().is_some_and(|ext| ext == "py") {
@@ -391,6 +399,7 @@ pub(crate) fn check() -> Result<()> {
         let prefix = body.lines().take(6).collect::<Vec<_>>().join("\n");
         let legal_start = [
             "// Copyright 2026 steam-api-web contributors.",
+            "/* Copyright 2026 steam-api-web contributors.",
             "# Copyright 2026 steam-api-web contributors.",
             "<!--\nCopyright 2026 steam-api-web contributors.",
             "Copyright 2026 steam-api-web contributors.",

@@ -1,0 +1,312 @@
+<!--
+Copyright 2026 steam-api-web contributors.
+SPDX-License-Identifier: Apache-2.0
+Licensed under the Apache License, Version 2.0.
+See LICENSE or https://www.apache.org/licenses/LICENSE-2.0 for details.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <meta name="description" content="steam-api-web is an async Steam Web API client for Rust game backends. Explore 33 interfaces and run your first public query without an API key.">
+  <title>steam-api-web — Steam Web API for Rust</title>
+  <link rel="icon" href="asset/gamepad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="asset/site.css">
+  <script src="asset/site.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15.5 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.23 1.84 1.23 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.12c0 .32.22.69.83.58A12 12 0 0 0 12 .3Z"/>
+    </symbol>
+    <symbol id="chevrons" viewBox="0 0 15 12">
+      <path fill="currentColor" stroke="none" d="M0 1h3v2h2v2h2v2H5v2H3v2H0V8h2V7h2V5H2V4H0zm8 0h3v2h2v2h2v2h-2v2h-2v2H8V8h2V7h2V5h-2V4H8z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#overview" data-zh="跳到主要内容">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#overview" class="brand"><img src="asset/gamepad.svg" alt="" width="40" height="30">steam-api-web</a>
+      <nav id="navigation">
+        <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
+        <a href="#quick-start" data-zh="快速开始">Quick start</a>
+        <a href="#features" data-zh="核心特性">Features</a>
+        <a href="#coverage" data-zh="接口目录">API coverage</a>
+        <a href="#docs" data-zh="文档">Docs</a>
+        <a class="mobile-repo" href="https://github.com/houseme/steam-api-web">GitHub ↗</a>
+      </nav>
+      <div class="actions">
+        <div class="language">
+          <button type="button" aria-expanded="false" aria-controls="languages" id="language">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M2.5 12h19M12 2.3c-5.6 4.5-5.6 14.9 0 19.4 5.6-4.5 5.6-14.9 0-19.4Z"/></svg>
+            <span data-zh="中文">EN</span>
+            <svg class="down" aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+          <div id="languages" hidden>
+            <button type="button" lang="en" aria-pressed="true">English<svg aria-hidden="true"><use href="#check"/></svg></button>
+            <button type="button" lang="zh-CN" aria-pressed="false">简体中文<svg aria-hidden="true"><use href="#check"/></svg></button>
+          </div>
+        </div>
+        <a class="repo" href="https://github.com/houseme/steam-api-web" aria-label="GitHub">
+          <svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
+          <svg class="ext" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <button type="button" id="menu" aria-controls="navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="overview">
+    <section class="hero" aria-labelledby="title">
+      <img class="landscape" src="asset/twilight.webp" alt="" width="1942" height="809" fetchpriority="high">
+      <div class="wrap">
+        <a class="release" href="https://github.com/houseme/steam-api-web/blob/main/CHANGELOG.md" data-guide>
+          <span class="version">v0.5.0</span>
+          <span data-zh="更新日志">Release notes</span>
+          <svg class="ext" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <h1 id="title">Steam Web API<br>
+          <span data-zh="">for </span><img class="rust" src="asset/rust.svg" alt="Rust" width="228" height="66"><span data-zh=" 客户端"></span><span class="sparkles" aria-hidden="true"></span>
+        </h1>
+        <p data-zh="在游戏后端异步验证 Steam 身份票据，&#10;查询玩家统计数据，管理游戏库存。&#10;无需安装 Steam 客户端或原生 SDK。">Verify Steam tickets, query player stats, and manage inventory with one async Rust client. No Steam client or native SDK required.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#quick-start"><span data-zh="快速开始">Get started</span><svg aria-hidden="true"><use href="#right"/></svg></a>
+          <button class="install" type="button" data-copy="install">
+            <code id="install">cargo add steam-api-web</code>
+            <svg aria-hidden="true"><use href="#copy"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <dl class="wrap">
+        <div>
+          <dt data-zh="API 接口">API interfaces</dt>
+          <dd><img src="asset/interfaces.svg" alt="" width="48" height="48">33</dd>
+        </div>
+        <div>
+          <dt data-zh="方法路由">Method routes</dt>
+          <dd><img src="asset/routes.svg" alt="" width="48" height="48">167</dd>
+        </div>
+        <div>
+          <dt data-zh="可运行示例">Runnable examples</dt>
+          <dd><img src="asset/examples.svg" alt="" width="48" height="48">38</dd>
+        </div>
+        <div>
+          <dt data-zh="开源许可">License</dt>
+          <dd><img src="asset/license.svg" alt="" width="48" height="48">Apache-2.0</dd>
+        </div>
+      </dl>
+    </div>
+
+    <section id="quick-start" class="wrap section">
+      <div class="instructions">
+        <h2><svg aria-hidden="true"><use href="#chevrons"/></svg><span data-zh="快速开始">Quick start</span></h2>
+        <p data-zh="在 Rust 项目中发起第一次公开查询，无需 API 密钥。">Make your first Steam request without an API key.</p>
+        <h3 data-zh="添加依赖">Add dependencies</h3>
+        <div class="command">
+          <pre><code id="dependencies">cargo add steam-api-web
+cargo add tokio --features macros,rt-multi-thread</code></pre>
+          <button type="button" data-copy="dependencies"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <h3 data-zh="运行示例">Run the example</h3>
+        <p><span data-zh="将示例复制到 ">Paste a sample into </span><code>src/main.rs</code><span data-zh="，然后执行 "> and run </span><code>cargo run</code><span data-zh="。">.</span></p>
+        <a class="text-link" data-guide href="https://github.com/houseme/steam-api-web/blob/main/docs/examples.md"><span data-zh="查看全部 38 个示例">Explore all 38 examples</span><svg class="ext" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="editor">
+        <div class="editor-head">
+          <div class="samples">
+            <button type="button" aria-pressed="true" aria-controls="players" data-zh="在线人数">Players</button>
+            <button type="button" aria-pressed="false" aria-controls="news" data-zh="应用新闻">App news</button>
+            <button type="button" aria-pressed="false" aria-controls="reviews" data-zh="用户评测">Reviews</button>
+          </div>
+          <button type="button" data-copy="players"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <pre id="players"><code><span class="kw">use</span> steam_api_web::<span class="type">SteamClient</span>;
+
+<span class="lit">#[tokio::main]</span>
+<span class="kw">async fn</span> <span class="fn">main</span>() -&gt; <span class="type">steam_api_web::Result</span>&lt;()&gt; {
+    <span class="kw">let</span> steam = <span class="type">SteamClient</span>::<span class="fn">builder</span>().<span class="fn">build</span>()?;
+    <span class="kw">let</span> players = steam
+        .<span class="fn">user_stats</span>()
+        .<span class="fn">get_number_of_current_players</span>(<span class="lit">480</span>)
+        .<span class="kw">await</span>?;
+
+    <span class="fn">println!</span>(<span class="str">"Online players: {}"</span>, players.player_count);
+    <span class="type">Ok</span>(())
+}</code></pre>
+        <pre id="news" hidden><code><span class="kw">use</span> steam_api_web::<span class="type">SteamClient</span>;
+
+<span class="lit">#[tokio::main]</span>
+<span class="kw">async fn</span> <span class="fn">main</span>() -&gt; <span class="type">steam_api_web::Result</span>&lt;()&gt; {
+    <span class="kw">let</span> steam = <span class="type">SteamClient</span>::<span class="fn">builder</span>().<span class="fn">build</span>()?;
+    <span class="kw">let</span> news = steam
+        .<span class="fn">news</span>()
+        .<span class="fn">get_news_for_app</span>(<span class="lit">480</span>, <span class="type">Default</span>::<span class="fn">default</span>())
+        .<span class="kw">await</span>?;
+
+    <span class="fn">println!</span>(<span class="str">"App news: {}"</span>, news.<span class="fn">as_json</span>());
+    <span class="type">Ok</span>(())
+}</code></pre>
+        <pre id="reviews" hidden><code><span class="kw">use</span> steam_api_web::<span class="type">SteamClient</span>;
+
+<span class="lit">#[tokio::main]</span>
+<span class="kw">async fn</span> <span class="fn">main</span>() -&gt; <span class="type">steam_api_web::Result</span>&lt;()&gt; {
+    <span class="kw">let</span> steam = <span class="type">SteamClient</span>::<span class="fn">builder</span>().<span class="fn">build</span>()?;
+    <span class="kw">let</span> page = steam
+        .<span class="fn">reviews</span>()
+        .<span class="fn">get_app_reviews</span>(<span class="lit">480</span>, <span class="type">Default</span>::<span class="fn">default</span>())
+        .<span class="kw">await</span>?;
+
+    <span class="fn">println!</span>(<span class="str">"Reviews on page: {}"</span>, page.reviews.<span class="fn">len</span>());
+    <span class="type">Ok</span>(())
+}</code></pre>
+      </div>
+    </section>
+
+    <section id="features" class="wrap section">
+      <div>
+        <svg aria-hidden="true" viewBox="0 0 20 20">
+          <path fill="#855bea" d="M1 3h18v6H1zm0 9h18v6H1z"/>
+          <path fill="#bfa4ff" d="M1 2h18v5H1zm0 9h18v5H1z"/>
+          <path fill="#362266" d="M3 4h8v1H3zm12-1h2v3h-2zM3 13h8v1H3zm12-1h2v3h-2z"/>
+          <path fill="#ebdfff" d="M1 2h18v1H1zm0 9h18v1H1z"/>
+        </svg>
+        <h2 data-zh="连接池与并发控制">Shared connections</h2>
+        <p data-zh="克隆 SteamClient 即可在多个任务间复用连接池。所有副本共享并发上限，默认最多同时处理 32 个请求。">Clone SteamClient across tasks to reuse one connection pool. All clones share a limit of 32 in-flight requests by default.</p>
+      </div>
+      <div>
+        <svg aria-hidden="true" viewBox="0 0 20 20">
+          <path fill="#e98c3b" d="M10 1h6v2h-2v3h-2v2h6v2h-2v2h-2v2h-2v2h-2v2H8v2H6v-3h1v-4H2v-3h2V8h2V6h2V4h2z"/>
+          <path fill="#ffce69" d="M9 1h6v1h-2v2h-2v2h-1v2h6v1h-2v2h-2v2h-2v2H8v2H6v-2h1v-4H2v-1h2V8h1V6h2V4h2z"/>
+          <path fill="#fff5c2" d="M10 1h5v1h-5zm-2 3h2v2H8zM6 6h2v2H6z"/>
+        </svg>
+        <h2 data-zh="按请求类型重试">Selective retries</h2>
+        <p data-zh="仅对可安全重放的 GET 请求重试临时故障。身份验证和写操作始终只发送一次。">Only replay-safe GET requests retry on transient failures. The client sends authentication requests and writes just once.</p>
+      </div>
+      <div>
+        <svg aria-hidden="true" viewBox="0 0 20 20">
+          <path fill="#4799ee" d="M4 3h12v2h2v2h2v3h-2v2h-2v2h-2v2h-2v2H8v-2H6v-2H4v-2H2v-2H0V7h2V5h2z"/>
+          <path fill="#91e6ff" d="M4 3h12v2h2v2h2v1H0V7h2V5h2zm2 6h8v3h-2v4H8v-4H6z"/>
+          <path fill="#f0fcff" d="M8 4h4v2h1v1H7V6h1zM3 9h2v2H3z"/>
+          <path fill="#3466cf" d="M0 8h20v1H0zm16 2h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-4 2h4v2H8z"/>
+        </svg>
+        <h2 data-zh="精确保留整数">Exact integers</h2>
+        <p data-zh="以整数解析完整的 SteamID 和交易金额，避免浮点数舍入。未公开结构的响应会保留原始 JSON。">Keep full-width SteamIDs and transaction amounts as integers. When a response schema is undocumented, inspect the original JSON.</p>
+      </div>
+    </section>
+
+    <section id="coverage" class="wrap section">
+      <div>
+        <h2><svg aria-hidden="true"><use href="#chevrons"/></svg><span data-zh="接口目录">API coverage</span></h2>
+        <p data-zh="按功能浏览 33 个接口。选择接口即可查看对应的 Rust 调用示例。">Browse 33 interfaces by feature. Select an interface to see its Rust example.</p>
+        <label class="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" placeholder="Search interfaces" aria-label="Search interfaces">
+        </label>
+        <a data-guide href="https://github.com/houseme/steam-api-web/blob/main/docs/api-audit.md" class="text-link"><span data-zh="查看接口覆盖审计">Read the API audit</span><svg class="ext" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="interfaces">
+        <details>
+          <summary><span data-zh="身份与玩家">Identity & players</span><small>4</small></summary>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/verify_ticket.rs"><span>ISteamUserAuth</span><code>user_auth()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/user_game_stats.rs"><span>ISteamUserStats</span><code>user_stats()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/user_profiles.rs"><span>ISteamUser</span><code>user()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/player_library.rs"><span>IPlayerService</span><code>player()</code></a>
+        </details>
+        <details>
+          <summary><span data-zh="应用与发现">Apps & discovery</span><small>5</small></summary>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/api_discovery.rs"><span>ISteamWebAPIUtil</span><code>web_api_util()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/app_builds.rs"><span>ISteamApps</span><code>apps()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/store_catalog.rs"><span>IStoreService</span><code>store()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/app_reviews.rs"><span>IUserReviewsService</span><code>reviews()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/app_news.rs"><span>ISteamNews</span><code>news()</code></a>
+        </details>
+        <details>
+          <summary><span data-zh="服务器与排行榜">Servers & leaderboards</span><small>3</small></summary>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/game_server_accounts.rs"><span>IGameServersService</span><code>game_servers()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/game_server_stats.rs"><span>ISteamGameServerStats</span><code>game_server_stats()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/leaderboard_list.rs"><span>ISteamLeaderboards</span><code>leaderboards()</code></a>
+        </details>
+        <details>
+          <summary><span data-zh="云存储与经济系统">Cloud & economy</span><small>6</small></summary>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/cloud_files.rs"><span>ICloudService</span><code>cloud()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/inventory_items.rs"><span>IInventoryService</span><code>inventory()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/inventory_history.rs"><span>IGameInventory</span><code>game_inventory()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/asset_prices.rs"><span>ISteamEconomy</span><code>economy()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/trade_history.rs"><span>IEconService</span><code>econ()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/market_popular.rs"><span>IEconMarketService</span><code>econ_market()</code></a>
+        </details>
+        <details>
+          <summary><span data-zh="创意工坊与用户内容">Workshop & UGC</span><small>6</small></summary>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/workshop_query.rs"><span>IPublishedFileService</span><code>published_file()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/published_item_search.rs"><span>ISteamPublishedItemSearch</span><code>published_item_search()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/published_item_votes.rs"><span>ISteamPublishedItemVoting</span><code>published_item_voting()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/workshop_approvals.rs"><span>IPublishedFileModerationService</span><code>published_file_moderation()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/remote_file_details.rs"><span>ISteamRemoteStorage</span><code>remote_storage()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/workshop_contributors.rs"><span>IWorkshopService</span><code>workshop()</code></a>
+        </details>
+        <details>
+          <summary><span data-zh="计费与交易">Billing & transactions</span><small>2</small></summary>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/query_production_transaction.rs"><span>ISteamMicroTxn</span><code>micro_txn_production()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/query_sandbox_transaction.rs"><span>ISteamMicroTxnSandbox</span><code>micro_txn_sandbox()</code></a>
+        </details>
+        <details>
+          <summary><span data-zh="反作弊与会话">Trust & sessions</span><small>4</small></summary>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/cheating_reports.rs"><span>ICheatReportingService</span><code>cheat_reporting()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/notification_sessions.rs"><span>IGameNotificationsService</span><code>game_notifications()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/lobby_data.rs"><span>ILobbyMatchmakingService</span><code>lobby_matchmaking()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/community_report.rs"><span>ISteamCommunity</span><code>community()</code></a>
+        </details>
+        <details>
+          <summary><span data-zh="合作伙伴服务">Partner operations</span><small>3</small></summary>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/financial_reports.rs"><span>IPartnerFinancialsService</span><code>partner_financials()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/site_connections.rs"><span>ISiteLicenseService</span><code>site_license()</code></a>
+          <a href="https://github.com/houseme/steam-api-web/blob/main/examples/broadcast_frame.rs"><span>IBroadcastService</span><code>broadcast()</code></a>
+        </details>
+        <p role="status" hidden data-zh="未找到匹配的接口，请尝试其他名称。">No matching interfaces. Try another name.</p>
+      </div>
+    </section>
+
+    <section id="docs" class="wrap section">
+      <div>
+        <h2><svg aria-hidden="true"><use href="#chevrons"/></svg><span data-zh="开发文档">Documentation</span></h2>
+        <p data-zh="配置凭据、连接池和重试策略，或查阅每个方法的参数与返回类型。">Configure credentials, connection pooling, and retries, or look up a method’s parameters and return type.</p>
+      </div>
+      <div class="guides">
+        <a data-guide href="https://github.com/houseme/steam-api-web/blob/main/docs/usage.md">
+          <span data-zh="使用指南">Usage guide</span><svg class="ext" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a href="https://docs.rs/steam-api-web">
+          <span data-zh="Rust API 参考">Rust API reference</span><svg class="ext" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a data-guide href="https://github.com/houseme/steam-api-web/blob/main/docs/design.md">
+          <span data-zh="架构设计">Architecture</span><svg class="ext" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a data-guide href="https://github.com/houseme/steam-api-web/blob/main/docs/roadmap.md">
+          <span data-zh="项目路线图">Roadmap</span><svg class="ext" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#overview"><img src="asset/gamepad.svg" width="32" height="24" alt="">steam-api-web</a>
+      <a href="https://crates.io/crates/steam-api-web">crates.io</a>
+      <a href="https://github.com/houseme/steam-api-web">GitHub</a>
+      <a href="https://github.com/houseme/steam-api-web/blob/main/LICENSE">Apache-2.0</a>
+    </div>
+  </footer>
+  <div class="toast" role="status"></div>
+</body>
+</html>

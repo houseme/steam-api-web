@@ -1,0 +1,14 @@
+<!--
+Copyright 2026 steam-api-web contributors.
+SPDX-License-Identifier: Apache-2.0
+Licensed under the Apache License, Version 2.0.
+See LICENSE or https://www.apache.org/licenses/LICENSE-2.0 for details.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges">
+  <path fill="#d68628" d="M11 1h2v1h3v1h3v1h3v10h-1v2h-1v2h-2v2h-2v1h-2v1h-1v1h-2v-1h-1v-1H8v-1H6v-2H4v-2H3v-2H2V4h3V3h3V2h3z"/>
+  <path fill="#ffce68" d="M11 1h2v1h3v1h3v1h3v8h-1v2h-1v2h-2v2h-2v1h-2v1h-1v1h-2v-1h-1v-1H8v-1H6v-2H4v-2H3v-2H2V4h3V3h3V2h3z"/>
+  <path fill="#fff3b2" d="M11 1h2v1h3v1h3v1h3v1h-4V4h-3V3H9v1H6v1H3v7H2V4h3V3h3V2h3z"/>
+  <path fill="#ad611f" d="M10 4h4v1h3v1h3v6h-1v2h-2v2h-2v1h-1v1h-1v1h-2v-1h-1v-1H9v-1H7v-2H5v-2H4V6h3V5h3z"/>
+  <path fill="#ed922c" d="M12 4h-2v1H7v1H4v6h1v2h2v2h2v1h1v1h1v1h1z"/>
+  <path fill="#fff4b0" d="M15 8h2v2h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-2h2v1h1v1h2v-1h1v-1h1V9h1z"/>
+</svg>

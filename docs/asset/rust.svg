@@ -1,0 +1,17 @@
+<!--
+Copyright 2026 steam-api-web contributors.
+SPDX-License-Identifier: Apache-2.0
+Licensed under the Apache License, Version 2.0.
+See LICENSE or https://www.apache.org/licenses/LICENSE-2.0 for details.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 11" shape-rendering="crispEdges">
+  <linearGradient id="violet" x2="0" y2="1">
+    <stop stop-color="#c1a6ff"/>
+    <stop offset="1" stop-color="#9865ff"/>
+  </linearGradient>
+  <path fill="url(#violet)" fill-rule="evenodd" d="
+    M0 0h8v1h1v1h1v3H9v1H8v1h1v2h1v2H7V9H6V7H3v4H0z M3 2v3h4V2z
+    M12 3h3v6h3V3h3v8h-3v-1h-1v1h-4v-1h-1z
+    M24 3h6v2h-5v1h5v1h1v3h-1v1h-7V9h5V8h-5V7h-1V4h2z
+    M33 1h3v2h2v2h-2v4h2v2h-4v-1h-1V5h-1V3h1z"/>
+</svg>

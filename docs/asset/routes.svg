@@ -1,0 +1,18 @@
+<!--
+Copyright 2026 steam-api-web contributors.
+SPDX-License-Identifier: Apache-2.0
+Licensed under the Apache License, Version 2.0.
+See LICENSE or https://www.apache.org/licenses/LICENSE-2.0 for details.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges">
+  <path fill="#359be6" d="M5 6h2v7h1v-1h2v-1h6v-1h1V7h2v5h-1v1h-2v1h-6v1H8v1H7v3H5z"/>
+  <path fill="#69caff" d="M5 7h1v7H5zm3 5h2v-1h6v-1h1V7h1v4h-2v1h-6v1H8z"/>
+  <g fill="#7bd6ff">
+    <path id="node" d="M4 1h4v1h1v1h1v4H9v1H8v1H4V8H3V7H2V3h1V2h1z"/>
+    <use href="#node" x="12"/><use href="#node" y="14"/>
+  </g>
+  <path fill="#1679ce" id="edge" d="M3 7h5V6h1V4h1v3H9v1H8v1H4V8H3z"/>
+  <use href="#edge" x="12"/><use href="#edge" y="14"/>
+  <path id="center" fill="#122441" d="M5 3h2v1h1v2H7v1H5V6H4V4h1z"/>
+  <use href="#center" x="12"/><use href="#center" y="14"/>
+</svg>
