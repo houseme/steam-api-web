@@ -40,7 +40,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.revision || github.sha }}
           persist-credentials: false
@@ -58,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.revision || github.sha }}
           persist-credentials: false
@@ -73,7 +73,7 @@ jobs:
         run: cargo xtask coverage --json > target/api-coverage.json
       - name: Audit documented contracts and captured discovery
         run: cargo xtask audit-api --json > target/api-audit.json
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: steam-api-web-coverage
           path: |
@@ -84,14 +84,14 @@ jobs:
       - name: Check published package contents
         run: cargo xtask release verify-package
       - name: Validate GitHub Actions workflows
-        run: go run github.com/rhysd/actionlint/cmd/actionlint@latest
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 
   documentation:
     name: Rust documentation
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.revision || github.sha }}
           persist-credentials: false
@@ -106,7 +106,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.revision || github.sha }}
           persist-credentials: false
@@ -122,7 +122,7 @@ jobs:
           fi
           cargo xtask release verify-package --archive "${archives[0]}"
           cargo xtask release checksum --archive "${archives[0]}" --output target/package/SHA256SUMS
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: steam-api-web-package
           path: |

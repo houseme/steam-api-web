@@ -200,7 +200,7 @@ lifetimes, result checks and cancellation. See the
 ## Rust toolchain compatibility
 
 Use the latest stable Rust toolchain and edition 2024. Local validation used
-stable **1.100.1**. The current locked ICU dependencies declare Rust 1.88 as
+stable **1.101.0**. The current locked ICU dependencies declare Rust 1.88 as
 their minimum; the project does not promise an independently tested minimum
 compiler version. CI tracks stable on Linux, macOS and Windows.
 
@@ -215,9 +215,9 @@ maintenance files; library consumers do not need these tools. Repository
 documentation links point to GitHub so they remain usable after packaging
 exclusions.
 
-Dependencies were refreshed on **2026-12-19**, with Cargo.lock retained.
-Changed requirements and prereleases were verified using Cargo's sparse
-registry index. Rustls uses **0.23.49**, the latest version compatible with
+Dependencies were refreshed on **2026-12-28**, with Cargo.lock retained.
+All direct requirements were checked against each crate's crates.io API,
+including prereleases. Rustls uses **0.23.49**, the latest version compatible with
 reqwest; the newer **0.24.0-dev.4** preview has incompatible types and is the documented
 exception. Other direct dependencies use the highest semantic version found.
 An explicit per-client AWS-LC provider prevents a host application's Rustls

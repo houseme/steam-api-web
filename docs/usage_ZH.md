@@ -137,13 +137,13 @@ SDK 的 `AuthTicket` 是取消句柄而非票据字节。P2P/服务器 `GetAuthS
 
 ## Rust 工具链兼容性
 
-使用最新 stable Rust 和 edition 2024。本次本地验证使用 stable **1.100.1**。当前锁定的 ICU 依赖声明最低 Rust 1.88，但项目不承诺经过独立验证的最小编译器版本。CI 跟踪 Linux/macOS/Windows 的 stable 工具链。
+使用最新 stable Rust 和 edition 2024。本次本地验证使用 stable **1.101.0**。当前锁定的 ICU 依赖声明最低 Rust 1.88，但项目不承诺经过独立验证的最小编译器版本。CI 跟踪 Linux/macOS/Windows 的 stable 工具链。
 
 ## 仓库与打包
 
 Cargo.toml 使用显式 `include` 白名单，发布包仅保留 Rust 库源码、示例、LICENSE、双语 README/changelog，以及 Cargo 必需的 manifest、lockfile 和版本元数据。`.github/`、`xtask/`、`scripts/`、`tests/`、`docs/` 和参考 JSON 留在 GitHub，不进入下载的 crate。仓库维护使用 Rust `xtask`，无 Python 维护文件；通过 crates.io 使用库不需要这些工具。仓库文档链接指向 GitHub，精简归档后仍然有效。
 
-依赖于 **2026-12-19** 刷新并保留 Cargo.lock。变更的依赖要求及预发布版本已通过 Cargo 的 sparse registry 索引复核。Rustls 使用 reqwest 兼容范围内最新的 0.23.49；更高的 0.24.0-dev.4 开发预览版类型不兼容，是最高版本要求的文档化例外。其余直接依赖采用最高语义版本。显式按客户端设置 AWS-LC provider，不受宿主 Rustls 全局 provider 影响。详见[依赖记录](dependencies_ZH.md)。
+依赖于 **2026-12-28** 刷新并保留 Cargo.lock。全部直接依赖已通过各 crate 的 crates.io API 复核，包含预发布版本。Rustls 使用 reqwest 兼容范围内最新的 0.23.49；更高的 0.24.0-dev.4 开发预览版类型不兼容，是最高版本要求的文档化例外。其余直接依赖采用最高语义版本。显式按客户端设置 AWS-LC provider，不受宿主 Rustls 全局 provider 影响。详见[依赖记录](dependencies_ZH.md)。
 
 贡献者检查命令，在 GitHub checkout 中运行（本地协议测试不会执行 Steam 管理写入）：
 

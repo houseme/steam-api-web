@@ -9,14 +9,14 @@
     "latest_including_prerelease": "1.20.0",
     "latest_rust_version": "1.71.0",
     "manifest_minimum": "1.20.0",
-    "source": "https://rsproxy.cn/index/aw/s-/aws-lc-rs",
+    "source": "https://crates.io/api/v1/crates/aws-lc-rs",
     "status": "current"
   },
   "httpdate": {
     "latest_including_prerelease": "1.0.4",
     "latest_rust_version": "1.56",
     "manifest_minimum": "1.0.4",
-    "source": "https://rsproxy.cn/index/ht/tp/httpdate",
+    "source": "https://crates.io/api/v1/crates/httpdate",
     "status": "current"
   },
   "itoa": {
@@ -37,7 +37,7 @@
     "latest_including_prerelease": "0.24.0-dev.4",
     "latest_rust_version": "1.85",
     "manifest_minimum": "0.23.49",
-    "source": "https://rsproxy.cn/index/ru/st/rustls",
+    "source": "https://crates.io/api/v1/crates/rustls",
     "status": "compatible_exception"
   },
   "rustls-platform-verifier": {
@@ -58,7 +58,7 @@
     "latest_including_prerelease": "1.0.230",
     "latest_rust_version": "1.71",
     "manifest_minimum": "1.0.230",
-    "source": "https://rsproxy.cn/index/se/rd/serde",
+    "source": "https://crates.io/api/v1/crates/serde",
     "status": "current"
   },
   "serde_json": {
@@ -69,17 +69,17 @@
     "status": "current"
   },
   "thiserror": {
-    "latest_including_prerelease": "2.0.21",
+    "latest_including_prerelease": "2.0.24",
     "latest_rust_version": "1.77",
-    "manifest_minimum": "2.0.21",
+    "manifest_minimum": "2.0.24",
     "source": "https://crates.io/api/v1/crates/thiserror",
     "status": "current"
   },
   "tokio": {
-    "latest_including_prerelease": "1.54.2",
+    "latest_including_prerelease": "1.55.1",
     "latest_rust_version": "1.85",
-    "manifest_minimum": "1.54.2",
-    "source": "https://rsproxy.cn/index/to/ki/tokio",
+    "manifest_minimum": "1.55.1",
+    "source": "https://crates.io/api/v1/crates/tokio",
     "status": "current"
   },
   "url": {

@@ -39,7 +39,7 @@ jobs:
       is_dry_run: ${{ steps.release.outputs.is_dry_run }}
       prerelease: ${{ steps.release.outputs.prerelease }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && format('refs/tags/v{0}', inputs.version) || github.sha }}
           fetch-depth: 0
@@ -74,12 +74,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.prepare.outputs.revision }}
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: steam-api-web-package
           path: ${{ runner.temp }}/validated-package
@@ -120,12 +120,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.prepare.outputs.revision }}
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: steam-api-web-package
           path: ${{ runner.temp }}/validated-package
@@ -138,7 +138,7 @@ jobs:
           cargo xtask release verify-archive \
             --archive "$RUNNER_TEMP/validated-package/steam-api-web-$RELEASE_VERSION.crate" \
             --checksums "$RUNNER_TEMP/validated-package/SHA256SUMS"
-      - uses: softprops/action-gh-release@v3
+      - uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: ${{ needs.prepare.outputs.tag }}
           target_commitish: ${{ needs.prepare.outputs.revision }}
